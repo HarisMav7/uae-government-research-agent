@@ -1,50 +1,99 @@
 # Flow
 
-This file describes intended process, not implemented software. Nothing
-here is a license to add modules or libraries.
+This file describes how work and research currently move. The session
+steps still apply. Implemented software flow is documented separately
+from the target architecture.
 
 ## Session flow (contributors and agents)
 
 1. Read `PROJECT_STATE.md` for what is true now.
 2. Read `DECISIONS.md` before proposing structure, libraries, or modules.
-3. Read this file for the intended research process.
+3. Read this file for implemented flow and planned research flow.
 4. Change only what the current task requires.
 5. If a new module, dependency, or architecture piece is needed, record
    the decision in `DECISIONS.md` first.
 6. Update `PROJECT_STATE.md` in place to match the new truth.
 
-## Research flow (product intent)
+## Implemented ingestion flow
 
-The agent’s job is to answer questions using UAE government sources, with
-traceable evidence. Until implementation is justified, treat the following
-as the target process—not as a system design.
+Phase 1 uses one configured official URL
+(`ingestion/source.py`: UAE Visit Visa page on u.ae).
 
-1. **Intake** — Receive a research question and any constraints (scope,
-   time window, language, audience).
-2. **Clarify** — Identify what would make the answer complete, and what
-   is out of scope. Do not invent policy.
-3. **Source identification** — Prefer official UAE government
-   publications and sites. Record candidate sources before collecting.
-4. **Collection** — Gather primary material. Keep the source identity
-   with every excerpt (publisher, title, URL or document id, date
-   accessed, relevant section).
-5. **Verification** — Check that claims are supported by the collected
-   material. Flag gaps, conflicts, and unofficial restatements.
-6. **Synthesis** — Answer the question in the requester’s terms. Separate
-   sourced fact from inference. Cite sources next to claims.
-7. **Delivery** — Produce a reviewable result: answer, citations, open
-   questions, and limitations.
+```
+Source URL
+        ↓
+fetch_url()
+        ↓
+HTTPX
+        ↓
+Raw HTTP response
+        ↓
+preserve_raw()
+        ↓
+parse_html()
+        ↓
+CleanDocument
+        ↓
+Metadata
+```
 
-Later implementation must preserve this sequence. It must not skip
-citation or treat unofficial summaries as equivalent to primary
-government sources.
+`ingest()` runs this sequence. Raw HTML bytes are stored separately from
+clean text. Linked visa-category pages on the hub are not fetched.
 
-## What this flow does not decide
+## Implemented planner flow
 
-- How sources are fetched (browser, HTTP, bulk download, manual ingest)
-- How documents are stored
-- How models or tools are invoked
-- Whether the interface is CLI, API, or something else
-- Evaluation, deployment, or hosting
+```
+Research Question
+        ↓
+create_plan()
+        ↓
+GroqPlannerClient
+        ↓
+Groq API
+        ↓
+JSON response
+        ↓
+JSON parsing
+        ↓
+ResearchPlan validation
+        ↓
+ResearchPlan
+```
 
-Those remain open until a requirement in `DECISIONS.md` selects them.
+The planner does not fetch government pages, retrieve evidence, or answer
+the question. Invalid or failed planning raises `PlanningError`; retrieval
+must not proceed.
+
+Ingestion and planning are separate implemented paths. They are not yet
+wired into an end-to-end answer pipeline.
+
+## Future / planned research flow
+
+Not currently implemented.
+
+```
+Research Question
+        ↓
+Research Planner
+        ↓
+Evidence Requirements
+        ↓
+Retrieval Strategy
+        ↓
+Retrieval
+        ↓
+Evidence Collection
+        ↓
+Evidence Evaluation
+        ↓
+Sufficient?
+├── YES → Synthesis
+└── NO  → Additional Research
+        ↓
+Citation Validation
+        ↓
+Answer
+```
+
+This target sequence remains a hypothesis. Later implementation must still
+prefer official UAE government sources and keep citations checkable.

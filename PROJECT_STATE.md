@@ -2,54 +2,85 @@
 
 Overwrite this file in place. It is the current truth, not a changelog.
 
-**Last updated:** 2026-08-18
+**Last updated:** 2026-08-19
 
 ## Phase
 
-Repository bootstrap. No research runtime exists.
+**Phase 1 — UAE Visit Visa Information**
+
+## Current stage
+
+**Wednesday — Ingestion + Research Planner**
 
 ## What this project is
 
-A Python project for a research agent that will answer questions from UAE
-government sources. Product behavior is described in `FLOW.md`. Technical
-choices are constrained by `DECISIONS.md`.
+An evidence-aware AI research system for real UAE government information.
+It is not a generic chatbot. Product flow is in `FLOW.md`. Technical
+choices are in `DECISIONS.md`.
+
+## Completed
+
+- Repository bootstrap
+- Official UAE source inspection
+- HTTPX ingestion
+- HTML parsing
+- Clean document
+- Metadata
+- Raw source preservation
+- Research Planner
+- Groq integration
+- Structured output validation
+- Automated tests
+- Successful live planner test
+
+## Current source
+
+One official page, configured in `ingestion/source.py`:
+
+- **Name:** The Official Platform of the UAE Government
+- **URL:** https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa
+
+This page is a listing/hub of visit-visa categories, not a complete
+requirements document. Linked child pages have not been ingested.
+
+## Current planner
+
+Groq HTTP API via HTTPX. Live test used **GPT OSS 120B**
+(`openai/gpt-oss-120b`) selected with `GROQ_MODEL`.
+`GROQ_API_KEY` must be in the process environment; `.env` is not
+auto-loaded.
 
 ## What exists
 
-- Root memory files: `DECISIONS.md`, `FLOW.md`, `PROJECT_STATE.md`
-- Minimal Python package: `src/uae_government_research_agent/`
-  (`__init__.py` only; version `0.0.0`)
-- `pyproject.toml` with no runtime dependencies
-- Empty `tests/` directory
-- `.gitignore` for Python bytecode, virtualenvs, packaging, and local env
-  files
+- Memory files: `DECISIONS.md`, `FLOW.md`, `PROJECT_STATE.md`, `README.md`
+- Package `src/uae_government_research_agent/` with `ingestion/` and `planner/`
+- Runtime dependency: HTTPX (`pyproject.toml`)
+- Tests under `tests/` (`unittest`)
+- `data/raw/` and `data/processed/` directories (raw HTML written when
+  `ingest()` is given a `raw_dir`)
 
 ## What does not exist (intentionally)
 
-- Application modules
-- Chosen libraries, frameworks, or architecture components
-- Source connectors, models, storage, APIs, or UIs
-- Test modules, CI, or lint configuration
-- Locked Python version beyond `requires-python >= 3.10`
+- Chunking, embeddings, vector retrieval
+- Retrieval evaluation, reranking, MCP
+- Evidence evaluation, sufficiency loop, additional research
+- Citation validation
+- End-to-end answer generation
+- API, UI, database, cloud deployment
 
-## Current focus
+## Known limitation
 
-Keep the repository a justified skeleton. Do not implement the research
-agent until a decision names the first module and its requirement.
+The selected Visit Visa URL is a hub page. Category links on that page
+are not crawled.
+
+## Next task
+
+**Thursday — Chunking + Embeddings + Vector Retrieval + MCP
+investigation/implementation where justified**
+
+Those items are not implemented.
 
 ## Blockers
 
-None for this phase. Open product questions (source list, access method,
-output format) are not blockers for the current skeleton.
-
-## Next actions
-
-1. Define the first justified increment (likely: intake format, source
-   inventory, or a single collection path) and record it in
-   `DECISIONS.md` before writing code.
-2. Do not add dependencies or packages while that increment is undefined.
-
-## Session log
-
-- 2026-08-18 — Created initial Python repository structure and memory
-  files. No implementation modules.
+None for closing the Wednesday milestone. Live planner testing requires
+`GROQ_API_KEY` (and a valid `GROQ_MODEL`) in the process environment.

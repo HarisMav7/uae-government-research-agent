@@ -64,7 +64,11 @@ compliance constraints that should drive tooling, not the reverse.
 **Rejected:** Picking a stack “to get started.”
 
 **Open:** Python version beyond `requires-python >= 3.10`, packaging
-extras, lint/test runners, and any third-party package.
+extras, and lint tooling. Runtime libraries remain unjustified until
+recorded here.
+
+**Follow-up (2026-08-19):** HTTPX is the first justified runtime
+dependency (D006, D010). That does not authorize other libraries.
 
 ---
 
@@ -105,3 +109,96 @@ that would imply a chosen stack.
 
 **Open:** Whether tests later live beside the package or under `tests/`.
 `tests/` is reserved for now; that is not a commitment to a test runner.
+
+**Follow-up (2026-08-19):** The `src/` layout still stands. The package is no longer empty: ingestion and planner modules, an HTTPX runtime dependency, and `unittest` modules under `tests/` were added under D006–D012.
+
+---
+
+## D006 — HTTPX for initial source fetching
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** Use HTTPX to fetch the Phase 1 UAE government Visit Visa page.
+
+**Reason:** The inspected page is reachable with a normal HTTP GET and returned complete server-rendered HTML. A simple, testable HTTP client was required. HTTPX met that need without browser automation.
+
+**Rejected:** Playwright or other browser automation for this source, at this stage.
+
+**Trade-off:** If a later government source requires JavaScript execution to expose content, browser automation may need to be evaluated then.
+
+---
+
+## D007 — Python stdlib html.parser
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** Parse and clean fetched HTML with Python’s standard-library `html.parser`.
+
+**Reason:** The current source is straightforward server-rendered HTML. That does not yet justify a third-party HTML parser dependency.
+
+**Trade-off:** More complex HTML may later justify another parser.
+
+---
+
+## D008 — Raw source preservation
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** Preserve the original fetched HTML bytes separately from cleaned document text.
+
+**Reason:** Raw bytes allow reproducible parsing, debugging, auditing, and re-processing if the parser changes. Clean text must not be treated as the original source.
+
+---
+
+## D009 — Research Planner
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** Add a Research Planner that turns a research question into a structured `ResearchPlan` (`objective`, `evidence_requirements`, `retrieval_strategy`) before retrieval.
+
+**Reason:** Government questions can require several distinct pieces of evidence. Planning makes those requirements explicit instead of jumping to an answer.
+
+**Rejected:** Using the LLM as a final-answer generator at this stage.
+
+---
+
+## D010 — Groq via HTTPX
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** Call Groq’s HTTP chat-completions API with the existing HTTPX dependency. Do not add a Groq SDK.
+
+**Reason:** HTTPX is already required for source ingestion. A second HTTP client library is unnecessary for the current Groq surface.
+
+**Trade-off:** A dedicated SDK may be convenient later if the API surface becomes more complex.
+
+**Note:** The successful live planner test used model `openai/gpt-oss-120b`, selected through `GROQ_MODEL`. The Groq API key is read from the process environment (`GROQ_API_KEY`); `.env` is not loaded by the application.
+
+---
+
+## D011 — Planner output validation
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** Accept planner LLM output only after it parses as JSON and validates as a `ResearchPlan` (non-empty `objective`, a list of meaningful `evidence_requirements` strings, non-empty `retrieval_strategy`).
+
+**Reason:** Downstream steps must not depend on arbitrary free-form LLM text.
+
+---
+
+## D012 — Planner failure behavior
+
+**Status:** accepted  
+**Date:** 2026-08-19
+
+**Decision:** If planning fails or the LLM output is invalid, raise `PlanningError` and stop. Do not invent a fallback research plan.
+
+**Reason:** Wrong evidence requirements would drive wrong retrieval and unsupported government claims.
+
+**Rejected:** Silent pass-through of malformed output; guessed default plans.

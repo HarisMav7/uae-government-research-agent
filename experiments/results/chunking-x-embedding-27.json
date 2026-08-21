@@ -1,0 +1,4501 @@
+{
+  "experiment_id": "chunking-x-embedding-27",
+  "k": 5,
+  "dataset_id": "uae-visit-visa-eval-v1",
+  "dataset_version": "1.0",
+  "corpus_urls": [
+    "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/do-you-need-an-entry-permit-or-a-visa-to-enter-the-uae",
+    "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa/jobseeker-visit-visa",
+    "https://gdrfad.gov.ae/en/services/f9e586fe-0642-11ec-0320-0050569629e8",
+    "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa",
+    "https://www.gdrfad.gov.ae/en/services/d551ce89-52e8-11ea-0320-0050569629e8",
+    "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/residence-visa-for-studying-in-the-uae",
+    "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Investor-visa/visit-visa-to-explore-investment-opportunities",
+    "https://www.gdrfad.gov.ae/en/services/7fe37963-b7f8-11ed-5210-4cd98f768936"
+  ],
+  "configuration_count": 27,
+  "configurations": [
+    {
+      "chunking_strategy": "fixed_length",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 81,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.16000000000000003,
+      "mrr": 0.6333333333333333,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "fixed_length",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 81,
+      "hit_at_k": 0.8666666666666667,
+      "recall_at_k": 0.8666666666666667,
+      "precision_at_k": 0.2,
+      "mrr": 0.638888888888889,
+      "coverage": 0.8666666666666667,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "fixed_length",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 81,
+      "hit_at_k": 0.8666666666666667,
+      "recall_at_k": 0.8666666666666667,
+      "precision_at_k": 0.2,
+      "mrr": 0.7466666666666666,
+      "coverage": 0.8666666666666667,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "sentence",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 245,
+      "hit_at_k": 0.6,
+      "recall_at_k": 0.6,
+      "precision_at_k": 0.13333333333333333,
+      "mrr": 0.41333333333333333,
+      "coverage": 0.6,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "sentence",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 245,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.4633333333333333,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "sentence",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 245,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.4633333333333333,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "paragraph",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 593,
+      "hit_at_k": 0.6666666666666666,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.16000000000000003,
+      "mrr": 0.5133333333333333,
+      "coverage": 0.6666666666666666,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "paragraph",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 593,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.6166666666666667,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "paragraph",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 593,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.6666666666666666,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "semantic",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 237,
+      "hit_at_k": 0.6,
+      "recall_at_k": 0.6,
+      "precision_at_k": 0.13333333333333333,
+      "mrr": 0.45555555555555555,
+      "coverage": 0.6,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "semantic",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 237,
+      "hit_at_k": 0.6666666666666666,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.16000000000000003,
+      "mrr": 0.5133333333333333,
+      "coverage": 0.6666666666666666,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "semantic",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 237,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.4777777777777778,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "section",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 40,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.5055555555555555,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "section",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 40,
+      "hit_at_k": 0.8666666666666667,
+      "recall_at_k": 0.8666666666666667,
+      "precision_at_k": 0.21333333333333335,
+      "mrr": 0.6133333333333333,
+      "coverage": 0.8666666666666667,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "section",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 40,
+      "hit_at_k": 0.9333333333333333,
+      "recall_at_k": 0.9333333333333333,
+      "precision_at_k": 0.22666666666666668,
+      "mrr": 0.7722222222222223,
+      "coverage": 0.9333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "sliding_window",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 94,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.16000000000000003,
+      "mrr": 0.5355555555555556,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "sliding_window",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 94,
+      "hit_at_k": 0.8,
+      "recall_at_k": 0.8,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.5355555555555556,
+      "coverage": 0.8,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "sliding_window",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 94,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.4777777777777778,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "hybrid",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 654,
+      "hit_at_k": 0.6666666666666666,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.16000000000000003,
+      "mrr": 0.5333333333333333,
+      "coverage": 0.6666666666666666,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "hybrid",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 654,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.6355555555555555,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "hybrid",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 654,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.6888888888888889,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "structured",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 67,
+      "hit_at_k": 0.5333333333333333,
+      "recall_at_k": 0.5333333333333333,
+      "precision_at_k": 0.13333333333333333,
+      "mrr": 0.4166666666666667,
+      "coverage": 0.5333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "structured",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 67,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.5855555555555555,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "structured",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 67,
+      "hit_at_k": 0.8,
+      "recall_at_k": 0.8,
+      "precision_at_k": 0.2,
+      "mrr": 0.6222222222222222,
+      "coverage": 0.8,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.25,
+          "first_relevant_rank": 4,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "document_specific",
+      "embedding_provider": "minilm",
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 654,
+      "hit_at_k": 0.6666666666666666,
+      "recall_at_k": 0.6666666666666666,
+      "precision_at_k": 0.16000000000000003,
+      "mrr": 0.5333333333333333,
+      "coverage": 0.6666666666666666,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.5,
+          "first_relevant_rank": 2,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "document_specific",
+      "embedding_provider": "e5",
+      "model_id": "intfloat/e5-base-v2",
+      "chunk_count": 654,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.17333333333333334,
+      "mrr": 0.6355555555555555,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 0.2,
+          "first_relevant_rank": 5,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    },
+    {
+      "chunking_strategy": "document_specific",
+      "embedding_provider": "bge",
+      "model_id": "BAAI/bge-base-en-v1.5",
+      "chunk_count": 654,
+      "hit_at_k": 0.7333333333333333,
+      "recall_at_k": 0.7333333333333333,
+      "precision_at_k": 0.18666666666666668,
+      "mrr": 0.6888888888888889,
+      "coverage": 0.7333333333333333,
+      "question_count": 15,
+      "k": 5,
+      "dataset_id": "uae-visit-visa-eval-v1",
+      "questions": [
+        {
+          "question_id": "Q01",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q02",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q03",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q04",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q05",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q06",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q10",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q13",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "reciprocal_rank": 1.0,
+          "first_relevant_rank": 1,
+          "relevant_in_k": 1,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q14",
+          "hit_at_k": true,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "reciprocal_rank": 0.3333333333333333,
+          "first_relevant_rank": 3,
+          "relevant_in_k": 2,
+          "retrieved_count": 5
+        },
+        {
+          "question_id": "Q15",
+          "hit_at_k": false,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "reciprocal_rank": 0.0,
+          "first_relevant_rank": null,
+          "relevant_in_k": 0,
+          "retrieved_count": 5
+        }
+      ]
+    }
+  ]
+}

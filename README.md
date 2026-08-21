@@ -1,228 +1,1058 @@
-# UAE Government Intelligence / Research Agent
+# UAE Government Evidence-Aware Research Agent 🇦🇪
 
-Evidence-aware AI research system for real UAE government information.
+An evidence-aware **Agentic RAG research system** for answering questions about UAE government policies, visas, and public services using authoritative government sources.
 
-This is not a generic chatbot. The long-term goal is reliable, evidence-backed government research: answers that can be checked against official sources.
+The project focuses on a core problem in enterprise and government RAG systems:
 
-The system is built incrementally against real government pages. Engineering choices follow a requirement, then an experiment, not a pre-selected stack.
+> **Retrieving information is not enough. A research agent must determine what evidence is required, retrieve the right evidence, evaluate whether that evidence is sufficient, handle conflicting or temporal information, and produce answers that can be traced back to authoritative sources.**
 
-Project memory:
+The system combines document ingestion, multi-strategy chunking, local embedding models, FAISS retrieval, retrieval evaluation, evidence validation, and an agentic research architecture designed for iterative evidence collection.
 
-- [`PROJECT_STATE.md`](PROJECT_STATE.md) — current truth
-- [`DECISIONS.md`](DECISIONS.md) — settled choices
-- [`FLOW.md`](FLOW.md) — implemented and planned flow
+---
 
-## Current use case
+## Project Overview
 
-**Phase 1 — UAE Visit Visa Information**
+Government information is highly structured, frequently updated, and distributed across multiple official portals.
 
-Development and testing currently use **one** official UAE government Visit Visa page. Multiple sources are not implemented.
+A conventional RAG pipeline typically follows:
 
-## Current Wednesday implementation
-
-These pipelines exist today.
-
-**Ingestion**
-
-```
-Official UAE Government Website
-        ↓
-HTTP Fetch
-        ↓
-HTML Parsing / Cleaning
-        ↓
-Source Metadata
-        ↓
-Raw Source Preservation
-```
-
-**Research planning**
-
-```
-Research Question
-        ↓
-Research Planner
-        ↓
-Structured Research Plan
-```
-
-Retrieval, embeddings, vector search, evidence evaluation, citation validation, and answer generation are not implemented.
-
-## Current components
-
-Package: `src/uae_government_research_agent/`
-
-**Ingestion**
-
-| Module | Role |
-| --- | --- |
-| `ingestion/source.py` | Configured Phase 1 URL and source name |
-| `ingestion/fetcher.py` | HTTP GET via HTTPX; returns raw response content |
-| `ingestion/parse.py` | Converts HTML into clean text with stdlib `html.parser` |
-| `ingestion/document.py` | `CleanDocument` and `DocumentMetadata` |
-| `ingestion/raw_store.py` | Writes original HTML bytes to disk |
-| `ingestion/pipeline.py` | `ingest()`: fetch, preserve raw HTML, parse, attach metadata |
-
-**Research Planner**
-
-| Module | Role |
-| --- | --- |
-| `planner/plan.py` | `ResearchPlan` (`objective`, `evidence_requirements`, `retrieval_strategy`) |
-| `planner/prompts.py` | Planner system prompt (plan research; do not answer) |
-| `planner/groq_client.py` | Groq chat completions over HTTPX |
-| `planner/planner.py` | `create_plan()`: call LLM, parse JSON, validate |
-| `planner/errors.py` | `PlanningError` — stop; do not retrieve |
-
-## Technologies currently used
-
-- **Python** (`requires-python >= 3.10`)
-- **HTTPX** — government-source fetch and Groq HTTP API
-- **Python stdlib `html.parser`** — HTML cleaning
-- **Groq API** — Research Planner LLM
-- **GPT OSS 120B** (`openai/gpt-oss-120b`) — model used in the successful live planner test (selected with `GROQ_MODEL`)
-- **unittest** — automated tests
-
-Not implemented: LangGraph, FAISS, Pinecone, embeddings, vector databases, MCP, reranking, or agent frameworks.
-
-## Current government source
-
-Configured in `ingestion/source.py`:
-
-- **Source:** The Official Platform of the UAE Government
-- **URL:** [https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa](https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa)
-
-This page was fetched over ordinary HTTP and returned complete server-rendered HTML (no browser automation).
-
-**Day 1 finding:** it is a **listing/hub** page. The main content links to specific visit-visa categories. It is not a long-form requirements document. Ingestion does **not** follow or crawl those linked pages.
-
-## Research Planner
-
-**Input:** a research question (`str`)
-
-**Output:** a `ResearchPlan`:
-
-- `objective` — what research must establish
-- `evidence_requirements` — information that must be obtained and verified
-- `retrieval_strategy` — what should be retrieved to satisfy those requirements
-
-The planner does not answer the question and does not retrieve sources. Groq is the current LLM provider. Output must be valid structured JSON before it becomes a `ResearchPlan`. Invalid output raises `PlanningError`; there is no invented fallback plan.
-
-Live test (Wednesday): `create_plan("What documents are required for a UAE visit visa?")` succeeded with `openai/gpt-oss-120b`.
-
-## Current execution flow
-
-**Planner (implemented)**
-
-```
-Research Question
-        ↓
-Research Planner
-        ↓
-Groq
-        ↓
-Structured JSON
-        ↓
-ResearchPlan
-```
-
-**Ingestion (implemented)**
-
-```
-Government URL
-        ↓
-HTTPX Fetch
-        ↓
-Raw HTML
-        ↓
-HTML Parser
-        ↓
-CleanDocument + Metadata
-        ↓
-Raw Source Storage
-```
-
-These paths are separate. Ingestion does not call the planner; the planner does not fetch government pages.
-
-## Target architecture — not yet fully implemented
-
-This is the intended research architecture. It is a hypothesis to validate and refine with experiments.
-
-```
-Research Question
-        ↓
-Research Planner
-        ↓
-Evidence Requirements
-        ↓
-Retrieval Strategy
-        ↓
-Retrieval Layer
-        ↓
-Evidence Collection
-        ↓
-Evidence Evaluation
-        ↓
-Sufficient?
-├── YES → Evidence Synthesis
-└── NO  → Additional Research
-        ↓
-Citation Validation
-        ↓
+```text
+Question
+   ↓
+Embedding
+   ↓
+Vector Search
+   ↓
+LLM
+   ↓
 Answer
 ```
 
-## Engineering philosophy
+This approach can retrieve semantically similar text, but semantic similarity alone does not guarantee that the retrieved evidence:
 
-- Problem → Requirement → Decision → Implementation → Experiment → Measurement → Improvement
-- Do not add technology without a justified requirement
-- Every meaningful engineering decision should have a why
-- Use real government data
-- Preserve raw source material
-- Preserve source metadata
-- Treat evidence quality and citation correctness as first-class concerns
-- Prefer measurable experiments over assumptions
-- Avoid premature complexity
+* comes from an authoritative source,
+* directly supports the claim being made,
+* is sufficient to answer the question,
+* represents the latest available policy,
+* or resolves conflicts between sources.
 
-## Current status
+This project investigates an **evidence-aware alternative**:
 
-Completed:
+```text
+User Question
+      ↓
+Research Planning
+      ↓
+Evidence Requirements
+      ↓
+Retrieval Strategy
+      ↓
+Evidence Collection
+      ↓
+Evidence Sufficiency
+      ↓
+Additional Research
+      ↓
+Evidence Validation
+      ↓
+Grounded Answer + Citations
+```
 
-- [x] Repository bootstrap
-- [x] Official UAE source inspection
-- [x] HTTP ingestion
-- [x] HTML parsing
-- [x] Clean document representation
-- [x] Source metadata
-- [x] Raw source preservation
-- [x] Research Planner
-- [x] Groq integration
-- [x] Structured planner validation
-- [x] Automated tests
-- [x] Live Research Planner test
+The research begins with a controlled retrieval benchmark and progressively extends the system toward agentic evidence-aware research.
 
-Not yet implemented:
+---
 
-- [ ] Chunking
-- [ ] Embeddings
-- [ ] Vector retrieval
-- [ ] Retrieval evaluation
-- [ ] Reranking experiment
-- [ ] MCP
-- [ ] Evidence evaluation
-- [ ] Sufficiency loop
-- [ ] Additional research
-- [ ] Citation validation
-- [ ] End-to-end answer generation
+## Research Objectives
 
-## Development / testing
+The project investigates how retrieval quality changes when different components of a RAG pipeline are systematically varied.
 
-Python 3.10 or newer.
+The initial controlled experiment evaluates:
+
+* **9 chunking strategies**
+* **3 embedding models**
+* **27 total configurations**
+* **15 real UAE government questions**
+* **8 official government source documents**
+* **FAISS similarity retrieval**
+* **Hit@5, Recall@5, Precision@5, MRR, and coverage**
+
+The objective is not to assume that a particular chunking strategy or embedding model is best, but to **measure the alternatives on the same corpus and query set**.
+
+This provides an empirical basis for subsequent architecture decisions.
+
+---
+
+## Key Features
+
+* Official UAE government source ingestion
+* Reproducible document processing pipeline
+* Multiple document chunking strategies
+* Local embedding models with no paid embedding API
+* FAISS vector similarity search
+* Deterministic chunk identifiers and metadata
+* Evidence-aware retrieval evaluation
+* Controlled 27-way chunking × embedding experiment
+* Offline evaluation corpus
+* Canonical-source validation
+* Evidence quote matching
+* Retrieval metrics including MRR and Hit@K
+* Modular architecture for future agentic research
+* Comprehensive automated test suite
+
+---
+
+# Architecture
+
+## Current Retrieval Architecture
+
+```text
+                ┌──────────────────────────┐
+                │ UAE Government Sources   │
+                │ u.ae / GDRFA / Official  │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │      Ingestion Layer     │
+                │ Fetch → Preserve → Parse │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │    Chunking Layer        │
+                │      9 Strategies        │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │    Embedding Layer       │
+                │ MiniLM / E5 / BGE        │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │      FAISS Index         │
+                │     Inner Product        │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │      Retriever           │
+                │        Top-K              │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │ Retrieval Evaluation     │
+                │ Hit@K / Recall / MRR     │
+                └──────────────────────────┘
+```
+
+## Evidence-Aware Research Architecture
+
+The retrieval layer forms the foundation for a broader research agent:
+
+```text
+                         User Question
+                              │
+                              ▼
+                    ┌───────────────────┐
+                    │ Research Planner  │
+                    └─────────┬─────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Evidence Requirements  │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Retrieval Strategy     │
+                 │ Vector / Structured /  │
+                 │ MCP / Deterministic    │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Evidence Collection    │
+                 └────────────┬───────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │ Evidence Sufficiency   │
+                 └────────────┬───────────┘
+                              │
+                    ┌─────────┴─────────┐
+                    │                   │
+                 Sufficient          Insufficient
+                    │                   │
+                    │                   ▼
+                    │          Additional Research
+                    │                   │
+                    │                   └──────┐
+                    │                          │
+                    ▼                          ▼
+              Evidence Validation ◀───────────┘
+                    │
+                    ▼
+             Grounded Response
+             + Source Citations
+```
+
+The architecture is designed around **evidence sufficiency rather than retrieval completion**. Retrieval returning documents does not automatically mean that research is complete.
+
+---
+
+# Technology Stack
+
+| Layer               | Technology                                   |
+| ------------------- | -------------------------------------------- |
+| Language            | Python                                       |
+| Document Ingestion  | Custom ingestion pipeline                    |
+| HTML Parsing        | BeautifulSoup                                |
+| Document Processing | Custom chunking framework                    |
+| Embeddings          | Sentence Transformers                        |
+| Embedding Models    | MiniLM, E5, BGE                              |
+| Vector Search       | FAISS                                        |
+| Similarity          | Normalized Inner Product / Cosine Similarity |
+| Retrieval           | Custom retrieval layer                       |
+| Evaluation          | Custom offline retrieval evaluator           |
+| Dataset             | Official UAE government sources              |
+| Testing             | Python `unittest`                            |
+| LLM                 | Groq / Llama-based generation layer          |
+| Agent Architecture  | Planner + Retrieval + Evidence Research      |
+| Source Domain       | UAE Government / GDRFA                       |
+
+Embedding generation and retrieval experimentation are performed locally to avoid dependency on paid embedding APIs.
+
+---
+
+# Data Sources
+
+The evaluation corpus is built exclusively from official UAE government sources.
+
+Sources currently represented include:
+
+* UAE Government Portal (`u.ae`)
+* General Directorate of Residency and Foreigners Affairs – Dubai (GDRFA Dubai)
+* Official visa and residency information
+* Official tourism and visit visa information
+* Official government eligibility and requirements information
+
+The evaluation corpus contains:
+
+**8 unique official source documents**
+
+These documents correspond to the official URLs referenced by the evaluation dataset.
+
+Raw HTML is preserved separately to maintain source fidelity and allow structural information such as headings and tables to be retained during processing.
+
+---
+
+# Evaluation Dataset
+
+The retrieval benchmark uses a fixed set of:
+
+**15 real UAE government questions**
+
+The same question set is used across all configurations to ensure a controlled comparison.
+
+Each question contains:
+
+* Question text
+* Official source URL
+* Evidence locator
+* Evidence quote
+
+The evidence quote provides a deterministic reference for validating whether retrieval returned the actual supporting evidence.
+
+### Example Evaluation Concept
+
+```text
+Question
+   ↓
+Expected Official Source
+   ↓
+Expected Evidence Quote
+   ↓
+Top-K Retrieved Chunks
+   ↓
+Source + Evidence Validation
+```
+
+This prevents a configuration from being considered successful merely because it retrieves semantically similar text from an unrelated source.
+
+---
+
+# Document Ingestion
+
+The ingestion pipeline follows:
+
+```text
+Official URL
+    ↓
+HTTP Fetch
+    ↓
+Raw Source Preservation
+    ↓
+HTML Parsing
+    ↓
+Clean Document
+    ↓
+Metadata
+    ↓
+Chunking
+```
+
+Each processed document preserves metadata including:
+
+* `document_id`
+* source URL
+* title
+* source
+* access time
+* cleaned text
+* raw HTML
+* raw source path
+
+The evaluation corpus is stored at:
+
+```text
+data/processed/eval_corpus.json
+```
+
+Raw HTML is preserved under:
+
+```text
+data/raw/eval/
+```
+
+The corpus validation confirms:
+
+* all 15 evaluation question URLs exist in the corpus
+* all 15 evidence quotes exist in their corresponding official documents
+
+---
+
+# Chunking Layer
+
+The system implements a modular chunking framework through a common `Chunker` protocol.
+
+The current experiment evaluates nine strategies:
+
+| Strategy          | Description                                          |
+| ----------------- | ---------------------------------------------------- |
+| Fixed Length      | Character-based fixed-size chunks                    |
+| Sentence          | Sentence-level segmentation                          |
+| Paragraph         | Paragraph-boundary segmentation                      |
+| Semantic          | Semantic boundary detection                          |
+| Section           | Heading and section-aware segmentation               |
+| Sliding Window    | Fixed-size overlapping windows                       |
+| Hybrid            | Combination of chunking approaches                   |
+| Structured        | Structure-aware handling of tables and HTML elements |
+| Document Specific | Document-type-aware chunking                         |
+
+Each chunk contains deterministic metadata including:
+
+```text
+source
+title
+url
+access_time
+source_document_id
+strategy
+section
+chunk_id
+```
+
+Chunk IDs follow the deterministic format:
+
+```text
+{document_id}::{strategy}::{index}
+```
+
+This allows experiments to be reproduced and compared without ambiguity.
+
+---
+
+# Semantic Chunking
+
+Semantic chunking is implemented behind an abstraction:
+
+```text
+SemanticBoundaryDetector
+```
+
+The current default implementation uses lexical overlap for deterministic offline experimentation.
+
+The architecture allows an embedding-based semantic boundary detector to be introduced without changing the surrounding chunking interface.
+
+This separation allows chunking research to evolve independently from the retrieval and indexing layers.
+
+---
+
+# Embedding Layer
+
+Three local embedding models are evaluated:
+
+### 1. MiniLM
+
+```text
+sentence-transformers/all-MiniLM-L6-v2
+```
+
+* 384 dimensions
+* Lightweight retrieval baseline
+* Low computational overhead
+
+### 2. E5
+
+```text
+intfloat/e5-base-v2
+```
+
+* 768 dimensions
+* Strong semantic retrieval candidate
+* Uses task-specific query/document prefixes
+
+```text
+query: ...
+passage: ...
+```
+
+### 3. BGE
+
+```text
+BAAI/bge-base-en-v1.5
+```
+
+* 768 dimensions
+* Retrieval-oriented embedding model
+* Query-side instruction/prefix handling
+
+All three models use L2 normalization by default.
+
+This allows FAISS inner-product similarity to approximate cosine similarity consistently across models.
+
+---
+
+# FAISS Retrieval
+
+The vector store uses:
+
+```text
+FAISS IndexFlatIP
+```
+
+Embeddings are L2-normalized before indexing.
+
+Therefore:
+
+```text
+Inner Product ≈ Cosine Similarity
+```
+
+The retrieval layer exposes a simple top-K interface and returns ranked evidence chunks together with their metadata and similarity scores.
+
+The vector store is intentionally kept modular so alternative retrieval strategies can be evaluated independently in later stages.
+
+---
+
+# 27-Way Retrieval Experiment
+
+The central controlled experiment evaluates:
+
+```text
+9 Chunking Strategies
+            ×
+3 Embedding Models
+            =
+27 Configurations
+```
+
+Every configuration uses:
+
+* the same 8 official documents
+* the same 15 questions
+* the same evaluation evidence
+* FAISS retrieval
+* `K = 5`
+* the same evaluation methodology
+
+This isolates the effect of chunking and embedding choices.
+
+---
+
+# Retrieval Evaluation Methodology
+
+A retrieved chunk is considered a successful hit only when:
+
+1. Its canonical official URL matches the question's expected `source_url`
+2. Its text contains the expected `evidence_locator.quote`
+
+An unofficial page containing the same text does **not** count as a successful retrieval.
+
+This makes the benchmark explicitly **source-aware and evidence-aware**.
+
+## Metrics
+
+### Hit@K
+
+Percentage of questions for which the required evidence appears in the top K results.
+
+### Recall@K
+
+Binary evidence retrieval recall across the evaluation questions.
+
+### Precision@K
+
+Proportion of retrieved top-K chunks that satisfy the evidence hit criterion.
+
+### MRR
+
+Mean Reciprocal Rank of the first valid evidence hit.
+
+### Coverage
+
+Percentage of questions for which valid supporting evidence was retrieved.
+
+---
+
+# Experimental Results
+
+The 27-way experiment was executed using the real UAE government evaluation corpus.
+
+## Best Configuration
+
+The strongest configuration in the benchmark was:
+
+```text
+Chunking:   Section
+Embedding:  BGE
+Model:      BAAI/bge-base-en-v1.5
+K:          5
+```
+
+### Retrieval Performance
+
+| Metric      |      Score |
+| ----------- | ---------: |
+| Hit@5       | **0.9333** |
+| Recall@5    | **0.9333** |
+| Precision@5 | **0.2267** |
+| MRR         | **0.7722** |
+| Coverage    | **0.9333** |
+
+The configuration successfully retrieved supporting evidence for **14 of 15 questions** within the top five results.
+
+---
+
+## Top Configurations
+
+| Rank | Chunking       | Embedding |      Hit@5 |        MRR |
+| ---: | -------------- | --------- | ---------: | ---------: |
+|    1 | Section        | BGE       | **93.33%** | **0.7722** |
+|    2 | Fixed Length   | E5        |     86.67% |     0.6389 |
+|    3 | Fixed Length   | BGE       |     86.67% |     0.7467 |
+|    4 | Section        | E5        |     86.67% |     0.6133 |
+|    5 | Sliding Window | E5        |     80.00% |     0.5356 |
+|    6 | Structured     | BGE       |     80.00% |     0.6222 |
+
+### Key Observation
+
+The benchmark demonstrates that **chunking strategy materially affects retrieval quality**.
+
+Section-aware chunking produced the strongest result despite generating substantially fewer chunks than several other strategies.
+
+This is particularly relevant for government websites because their information is frequently organized using headings, subsections, eligibility sections, requirements, and procedural categories.
+
+The experiment therefore provides empirical support for using document structure as an important retrieval signal for this corpus.
+
+---
+
+# Why Section-Based Chunking Performs Well
+
+Government policy pages are generally not arbitrary blocks of prose.
+
+Information is organized around concepts such as:
+
+```text
+Eligibility
+Requirements
+Documents Required
+Application Process
+Validity
+Fees
+Conditions
+Exceptions
+```
+
+Section-aware chunking preserves these natural information boundaries.
+
+This reduces the probability that a requirement is separated from the heading or contextual information that explains it.
+
+The experiment confirms that this structural advantage translates into stronger retrieval performance on the current evaluation benchmark.
+
+---
+
+# Why BGE Performs Well
+
+The BGE embedding model produced the strongest overall result when combined with section-based chunking.
+
+Its retrieval-oriented representation is well suited to semantic matching between:
+
+```text
+User Question
+        ↕
+Government Policy Evidence
+```
+
+The experiment also demonstrates why embedding selection should not be treated independently from chunking.
+
+The best result was not simply:
+
+```text
+Best Embedding
+```
+
+but:
+
+```text
+Best Chunking × Best Embedding
+```
+
+The interaction between document segmentation and representation quality is therefore an explicit part of the research.
+
+---
+
+# Reproducibility
+
+The entire retrieval benchmark can be executed offline once the three embedding models are available locally.
+
+Run:
 
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate
-pip install -e .
+python -m uae_government_research_agent.experiments
+```
+
+Results are written to:
+
+```text
+experiments/results/chunking-x-embedding-27.json
+experiments/results/chunking-x-embedding-27.csv
+```
+
+The experiment does not require a paid embedding API.
+
+The models are loaded locally through Sentence Transformers.
+
+---
+
+# Testing
+
+The project maintains automated tests across the ingestion, planning, chunking, embedding, retrieval, corpus, and experiment layers.
+
+Run the complete suite:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-The Git Bash activate path above is for Windows. `.env` is **not** loaded automatically. For live Groq calls, `GROQ_API_KEY` must be in the **process environment**. `GROQ_MODEL` selects the Groq model (the live Wednesday test used `openai/gpt-oss-120b`). Do not commit secrets.
+The current test suite contains:
+
+```text
+89+ automated tests
+```
+
+The tests cover:
+
+* ingestion behavior
+* planner behavior
+* chunking strategies
+* semantic chunking abstraction
+* embedding providers
+* embedding normalization
+* vector store behavior
+* retrieval
+* evaluation metrics
+* evaluation corpus validation
+* experiment runner behavior
+
+The full 27-way experiment is intentionally excluded from the unit test suite because it requires loading the actual embedding models and is treated as an experimental workload rather than a unit test.
+
+---
+
+# Project Structure
+
+```text
+uae-government-research-agent/
+│
+├── src/
+│   └── uae_government_research_agent/
+│       │
+│       ├── ingestion/
+│       │   └── ...
+│       │
+│       ├── planner/
+│       │   └── ...
+│       │
+│       ├── chunking/
+│       │   ├── chunk.py
+│       │   ├── protocol.py
+│       │   ├── strategies.py
+│       │   ├── semantic.py
+│       │   ├── text_units.py
+│       │   ├── html_structure.py
+│       │   ├── assemble.py
+│       │   ├── ids.py
+│       │   └── errors.py
+│       │
+│       ├── embeddings/
+│       │   ├── backend.py
+│       │   ├── providers.py
+│       │   ├── factory.py
+│       │   ├── chunks.py
+│       │   ├── normalize.py
+│       │   ├── device.py
+│       │   ├── types.py
+│       │   └── errors.py
+│       │
+│       ├── vectorstore/
+│       │   ├── faiss_store.py
+│       │   ├── protocol.py
+│       │   ├── hits.py
+│       │   └── errors.py
+│       │
+│       ├── retrieval/
+│       │   ├── retriever.py
+│       │   ├── evidence.py
+│       │   └── errors.py
+│       │
+│       ├── evaluation/
+│       │   └── ...
+│       │
+│       └── experiments/
+│           ├── runner.py
+│           ├── corpus.py
+│           ├── eval_corpus.py
+│           ├── errors.py
+│           └── __main__.py
+│
+├── data/
+│   ├── raw/
+│   │   └── eval/
+│   │       └── *.html
+│   │
+│   └── processed/
+│       └── eval_corpus.json
+│
+├── evaluation/
+│   └── questions.json
+│
+├── experiments/
+│   └── results/
+│       ├── chunking-x-embedding-27.json
+│       └── chunking-x-embedding-27.csv
+│
+├── tests/
+│   ├── test_chunking.py
+│   ├── test_embeddings.py
+│   ├── test_embeddings_smoke.py
+│   ├── test_retrieval.py
+│   ├── test_experiment_runner.py
+│   ├── test_eval_corpus.py
+│   └── ...
+│
+├── DECISIONS.md
+├── FLOW.md
+├── PROJECT_STATE.md
+├── pyproject.toml
+└── README.md
+```
+
+---
+
+# Getting Started
+
+## Clone
+
+```bash
+git clone <repository-url>
+cd uae-government-research-agent
+```
+
+## Create Virtual Environment
+
+### Windows
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+## Install
+
+```bash
+pip install -e .
+```
+
+## Run Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Run the 27-Way Experiment
+
+Ensure the three embedding models are available locally:
+
+```text
+sentence-transformers/all-MiniLM-L6-v2
+intfloat/e5-base-v2
+BAAI/bge-base-en-v1.5
+```
+
+Then run:
+
+```bash
+python -m uae_government_research_agent.experiments
+```
+
+---
+
+# Research Methodology
+
+The project follows a controlled experimental progression:
+
+```text
+Traditional RAG Baseline
+        ↓
+Chunking Comparison
+        ↓
+Embedding Comparison
+        ↓
+27-Way Controlled Experiment
+        ↓
+Retrieval Strategy
+        ↓
+Evidence Collection
+        ↓
+Evidence Sufficiency
+        ↓
+Agentic Research
+        ↓
+MCP / Structured Government Data
+        ↓
+End-to-End Evidence-Aware RAG
+```
+
+Each stage is designed to answer a specific engineering question rather than adding components without measurement.
+
+The central research question is:
+
+> **How can an AI research system determine whether the evidence it retrieved is actually sufficient to support a reliable answer?**
+
+---
+
+# Evaluation Philosophy
+
+The project treats retrieval as an experimentally measurable component rather than a black box.
+
+A successful retrieval system should not only return semantically similar text.
+
+It should return:
+
+```text
+Correct Source
+      +
+Correct Evidence
+      +
+Correct Ranking
+      +
+Sufficient Coverage
+```
+
+This is especially important for government research, where an answer may depend on a specific eligibility condition, exception, validity period, or procedural requirement.
+
+---
+
+# Limitations
+
+The current benchmark has several deliberate limitations:
+
+* The evaluation dataset contains 15 questions.
+* The corpus currently contains 8 unique official documents.
+* Retrieval evaluation is focused on the UAE visit-visa domain.
+* The benchmark evaluates evidence retrieval rather than final answer generation.
+* Semantic chunking currently uses a deterministic lexical boundary detector rather than an embedding-based boundary detector.
+* Document-specific chunking currently supports HTML-oriented processing.
+* Chunk size controls are currently character-based.
+* FAISS currently uses exact inner-product search rather than approximate indexing.
+* Retrieval reranking is not yet included in the benchmark.
+* BM25/hybrid lexical retrieval is not yet included.
+* MCP-based retrieval is not yet integrated into the retrieval benchmark.
+* Evidence sufficiency is the next major research layer.
+* End-to-end RAG evaluation with answer-level metrics is separate from the current retrieval benchmark.
+
+These limitations define the scope of the current experimental results and prevent the benchmark from being interpreted as a universal ranking of chunking or embedding models.
+
+---
+
+# Future Research
+
+The retrieval benchmark provides the foundation for the next stage of the system:
+
+### Retrieval Strategy
+
+Dynamically determine whether a question should use:
+
+* semantic vector retrieval
+* structured government data
+* lexical retrieval
+* multiple retrieval paths
+* MCP tools
+* deterministic computation
+
+### Evidence Collection
+
+Collect evidence across multiple retrieval sources while maintaining:
+
+* source provenance
+* timestamps
+* evidence spans
+* source authority
+* document identity
+
+### Evidence Sufficiency
+
+Determine whether the collected evidence is sufficient to answer the question.
+
+If evidence is insufficient:
+
+```text
+Research
+   ↓
+Evaluate Evidence
+   ↓
+Insufficient
+   ↓
+Additional Research
+   ↓
+Evaluate Again
+```
+
+### Conflict & Temporal Evidence
+
+Government information can change over time or appear differently across official portals.
+
+The research architecture therefore treats:
+
+* source authority
+* access time
+* document version
+* conflicting claims
+* temporal validity
+
+as first-class evidence attributes.
+
+### End-to-End Evaluation
+
+Once the evidence-aware research pipeline is complete, the system will be evaluated beyond retrieval metrics using answer-level evaluation, including groundedness, citation correctness, evidence coverage, and research efficiency.
+
+---
+
+# Engineering Principles
+
+The project follows several core principles:
+
+### Evidence over similarity
+
+Semantic similarity is a retrieval mechanism, not proof.
+
+### Measure before optimizing
+
+Architecture choices are evaluated experimentally whenever practical.
+
+### Preserve provenance
+
+Official source URLs, document identity, and access time remain attached to retrieved evidence.
+
+### Offline-first experimentation
+
+Embedding and retrieval experiments are performed locally to minimize cost and improve reproducibility.
+
+### Modular architecture
+
+Chunking, embedding, vector storage, retrieval, evaluation, and agentic research are separated into independently testable components.
+
+### Deterministic experiments
+
+The same corpus, questions, K value, and evaluation methodology are used across configurations.
+
+### Production-oriented research
+
+The project is designed around engineering problems encountered in real research systems rather than a single demonstration query.
+
+---
+
+# Current System Status
+
+The project currently provides a complete and reproducible **document ingestion → chunking → embedding → FAISS retrieval → evidence-aware evaluation** pipeline.
+
+The controlled 27-way experiment has established a measurable retrieval baseline across nine chunking strategies and three embedding models.
+
+The strongest configuration on the current UAE government benchmark is:
+
+```text
+Section Chunking
+        +
+BAAI/bge-base-en-v1.5
+        ↓
+93.33% Hit@5
+77.22% MRR
+```
+
+This retrieval benchmark forms the foundation for the next stage of the project: **Retrieval Strategy → Evidence Collection → Evidence Sufficiency**, followed by the broader agentic research architecture.
+
+---
+
+## Summary
+
+This project explores how to build a reliable AI research system for government information.
+
+Rather than treating RAG as:
+
+```text
+Retrieve → Generate
+```
+
+the system investigates:
+
+```text
+Plan
+  ↓
+Retrieve
+  ↓
+Collect Evidence
+  ↓
+Evaluate Sufficiency
+  ↓
+Research Again When Necessary
+  ↓
+Validate
+  ↓
+Answer with Evidence
+```
+
+The current experimental results demonstrate that retrieval quality is strongly influenced by both **document segmentation and embedding representation**, providing an empirical foundation for the evidence-aware research architecture that follows.
+
+---
+
+**Core Technologies:** Python · Sentence Transformers · FAISS · BeautifulSoup · RAG · Information Retrieval · Evidence-Aware AI · Agentic Research · Government Data · Retrieval Evaluation · Semantic Search
