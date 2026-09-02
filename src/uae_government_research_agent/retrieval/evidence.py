@@ -12,3 +12,4 @@ class RetrievedEvidence:
     chunk: Chunk
     score: float
     rank: int
+    metadata: tuple[tuple[str, str], ...] = ()

@@ -56,6 +56,58 @@ from uae_government_research_agent.experiments import (
     list_configurations,
     run_experiment,
 )
+from uae_government_research_agent.strategy import (
+    RetrievalConfiguration,
+    RetrievalInstruction,
+    RetrievalPlan,
+    StrategyError,
+    create_retrieval_plan,
+    execute_instruction,
+    execute_retrieval_plan,
+)
+from uae_government_research_agent.evidence import (
+    Evidence,
+    EvidenceCollection,
+    EvidenceCollectionError,
+    collect_evidence,
+    to_evidence,
+)
+from uae_government_research_agent.sufficiency import (
+    SufficiencyError,
+    SufficiencyResult,
+    assess_sufficiency,
+)
+from uae_government_research_agent.research import (
+    DEFAULT_MAX_ROUNDS,
+    ResearchLoopError,
+    ResearchOutcome,
+    ResearchRun,
+    conduct_research,
+    run_research,
+)
+from uae_government_research_agent.mcp import (
+    IMPLEMENTED_TOOLS,
+    MCP_STRATEGY,
+    McpError,
+    McpToolResult,
+    call_tool,
+    execute_mcp_instruction,
+    select_mcp_tool,
+    select_retrieval_method,
+    to_retrieved_evidence,
+)
+from uae_government_research_agent.synthesis import (
+    GroundedStatement,
+    SynthesizedAnswer,
+    SynthesisError,
+    synthesize_answer,
+)
+from uae_government_research_agent.citations import (
+    CitationIssue,
+    CitationValidationError,
+    CitationValidationResult,
+    validate_citations,
+)
 
 __version__ = "0.0.0"
 
@@ -100,4 +152,42 @@ __all__ = [
     "ExperimentError",
     "list_configurations",
     "run_experiment",
+    "RetrievalConfiguration",
+    "RetrievalInstruction",
+    "RetrievalPlan",
+    "StrategyError",
+    "create_retrieval_plan",
+    "execute_instruction",
+    "execute_retrieval_plan",
+    "Evidence",
+    "EvidenceCollection",
+    "EvidenceCollectionError",
+    "collect_evidence",
+    "to_evidence",
+    "SufficiencyError",
+    "SufficiencyResult",
+    "assess_sufficiency",
+    "DEFAULT_MAX_ROUNDS",
+    "ResearchLoopError",
+    "ResearchOutcome",
+    "ResearchRun",
+    "conduct_research",
+    "run_research",
+    "IMPLEMENTED_TOOLS",
+    "MCP_STRATEGY",
+    "McpError",
+    "McpToolResult",
+    "call_tool",
+    "execute_mcp_instruction",
+    "select_mcp_tool",
+    "select_retrieval_method",
+    "to_retrieved_evidence",
+    "GroundedStatement",
+    "SynthesizedAnswer",
+    "SynthesisError",
+    "synthesize_answer",
+    "CitationIssue",
+    "CitationValidationError",
+    "CitationValidationResult",
+    "validate_citations",
 ]

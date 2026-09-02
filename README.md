@@ -92,6 +92,15 @@ This provides an empirical basis for subsequent architecture decisions.
 * Deterministic chunk identifiers and metadata
 * Evidence-aware retrieval evaluation
 * Controlled 27-way chunking × embedding experiment
+* Deterministic retrieval strategy from planner evidence requirements
+* Evidence collection with source provenance and requirement association
+* Deterministic evidence sufficiency over collected passages
+* Bounded additional research for missing evidence requirements
+* MCP v1 official-page retrieval, structured extract, and deterministic calculation
+* Official MCP stdio server (Python SDK FastMCP) wrapping those tools
+* Evidence-grounded synthesis from collected evidence (no retrieval)
+* Deterministic citation validation of statement-to-evidence references
+* End-to-end orchestration with a sufficiency gate
 * Offline evaluation corpus
 * Canonical-source validation
 * Evidence quote matching
@@ -168,10 +177,18 @@ The retrieval layer forms the foundation for a broader research agent:
                               ▼
                  ┌────────────────────────┐
                  │ Retrieval Strategy     │
-                 │ Vector / Structured /  │
-                 │ MCP / Deterministic    │
+                 │ Vector or MCP          │
                  └────────────┬───────────┘
                               │
+                 ┌────────────┴────────────┐
+                 ▼                         ▼
+        ┌─────────────────┐      ┌─────────────────┐
+        │ Vector RAG      │      │ MCP v1          │
+        │ section + BGE   │      │ official page / │
+        └────────┬────────┘      │ structured /    │
+                 │               │ calculation     │
+                 │               └────────┬────────┘
+                 └────────────┬───────────┘
                               ▼
                  ┌────────────────────────┐
                  │ Evidence Collection    │
@@ -189,10 +206,11 @@ The retrieval layer forms the foundation for a broader research agent:
                     │                   ▼
                     │          Additional Research
                     │                   │
-                    │                   └──────┐
-                    │                          │
-                    ▼                          ▼
-              Evidence Validation ◀───────────┘
+                    ▼                   ▼
+                 Synthesis         Stop if still
+                    │              insufficient
+                    ▼
+           Citation Validation
                     │
                     ▼
              Grounded Response
@@ -216,6 +234,11 @@ The architecture is designed around **evidence sufficiency rather than retrieval
 | Vector Search       | FAISS                                        |
 | Similarity          | Normalized Inner Product / Cosine Similarity |
 | Retrieval           | Custom retrieval layer                       |
+| Retrieval Strategy  | Deterministic compiler: vector (measured default) or MCP v1 |
+| MCP                 | Official `mcp` 1.28 FastMCP server, stdio transport        |
+| Synthesis           | Groq via existing HTTPX client; collected evidence only    |
+| Citation Validation | Deterministic statement-to-evidence checks                 |
+| Orchestration       | `run_research` with sufficiency gate                       |
 | Evaluation          | Custom offline retrieval evaluator           |
 | Dataset             | Official UAE government sources              |
 | Testing             | Python `unittest`                            |
@@ -661,7 +684,7 @@ python -m unittest discover -s tests -v
 The current test suite contains:
 
 ```text
-89+ automated tests
+158 automated tests
 ```
 
 The tests cover:
@@ -677,6 +700,15 @@ The tests cover:
 * evaluation metrics
 * evaluation corpus validation
 * experiment runner behavior
+* retrieval strategy
+* evidence collection
+* evidence sufficiency
+* additional research
+* MCP v1 tools and evidence integration
+* official MCP protocol server (stdio / in-memory session)
+* evidence-grounded synthesis
+* citation validation
+* end-to-end orchestration
 
 The full 27-way experiment is intentionally excluded from the unit test suite because it requires loading the actual embedding models and is treated as an experimental workload rather than a unit test.
 
@@ -728,6 +760,25 @@ uae-government-research-agent/
 │       │   ├── evidence.py
 │       │   └── errors.py
 │       │
+│       ├── mcp/
+│       │   ├── tools.py
+│       │   ├── server.py
+│       │   ├── protocol.py
+│       │   ├── select.py
+│       │   ├── convert.py
+│       │   └── ...
+│       │
+│       ├── synthesis/
+│       │   ├── synthesize.py
+│       │   ├── result.py
+│       │   ├── prompts.py
+│       │   └── errors.py
+│       │
+│       ├── citations/
+│       │   ├── validate.py
+│       │   ├── result.py
+│       │   └── errors.py
+│       │
 │       ├── evaluation/
 │       │   └── ...
 │       │
@@ -759,6 +810,11 @@ uae-government-research-agent/
 │   ├── test_embeddings.py
 │   ├── test_embeddings_smoke.py
 │   ├── test_retrieval.py
+│   ├── test_mcp.py
+│   ├── test_mcp_server.py
+│   ├── test_synthesis.py
+│   ├── test_citations.py
+│   ├── test_orchestration.py
 │   ├── test_experiment_runner.py
 │   ├── test_eval_corpus.py
 │   └── ...
@@ -848,7 +904,11 @@ Evidence Sufficiency
         ↓
 Agentic Research
         ↓
-MCP / Structured Government Data
+MCP v1 (official page / structured / calculation)
+        ↓
+Synthesis (collected evidence only)
+        ↓
+Citation Validation
         ↓
 End-to-End Evidence-Aware RAG
 ```
@@ -897,8 +957,9 @@ The current benchmark has several deliberate limitations:
 * FAISS currently uses exact inner-product search rather than approximate indexing.
 * Retrieval reranking is not yet included in the benchmark.
 * BM25/hybrid lexical retrieval is not yet included.
-* MCP-based retrieval is not yet integrated into the retrieval benchmark.
-* Evidence sufficiency is the next major research layer.
+* MCP-based retrieval is implemented as a live path but is not part of the 27-way retrieval benchmark.
+* Answer synthesis is implemented and gated by evidence sufficiency in `run_research`.
+* Citation validation is lexical overlap, not an LLM judge.
 * End-to-end RAG evaluation with answer-level metrics is separate from the current retrieval benchmark.
 
 These limitations define the scope of the current experimental results and prevent the benchmark from being interpreted as a universal ranking of chunking or embedding models.
@@ -911,30 +972,71 @@ The retrieval benchmark provides the foundation for the next stage of the system
 
 ### Retrieval Strategy
 
-Dynamically determine whether a question should use:
+The current layer is deterministic. It compiles each planner evidence
+requirement into a retrieval instruction. The measured default is vector
+retrieval (`section` chunking, `BGE`, top-K=5). Requirements that need
+live official information, structured values, or deterministic
+calculation are routed to MCP v1. The layer does not use an LLM to
+choose chunking or embedding.
 
-* semantic vector retrieval
-* structured government data
+Later work may still add:
+
 * lexical retrieval
-* multiple retrieval paths
-* MCP tools
-* deterministic computation
+* additional official sources
+* Streamable HTTP MCP hosting
+
+### MCP v1
+
+MCP is an additional retrieval option beside Vector RAG. Phase 1 tools:
+
+* `retrieve_official_information` — current text from the allowlisted
+  u.ae Visit Visa hub
+* `extract_structured_values` — durations, amounts, and short visa
+  category labels that appear in that page
+* `compare_values` — arithmetic and comparison with no LLM
+
+Those tools are also exposed by an official MCP FastMCP server over
+**stdio**. Run:
+
+```bash
+python -m uae_government_research_agent.mcp.server
+```
+
+The research pipeline still calls `call_tool`. The server delegates to
+the same function. MCP results become `RetrievedEvidence` hits and enter
+Evidence Collection. Vector RAG is unchanged. The 27-way experiment was
+not rerun.
 
 ### Evidence Collection
 
-Collect evidence across multiple retrieval sources while maintaining:
+The current layer executes retrieval-strategy instructions and records
+each hit as structured evidence: document ID, chunk ID, source URL,
+title, retrieved text, score, rank, and the evidence requirement it
+supports. Retrieved text is not rewritten.
 
-* source provenance
-* timestamps
+Later collection across additional retrieval sources may also keep:
+
+* access timestamps
 * evidence spans
 * source authority
 * document identity
 
 ### Evidence Sufficiency
 
-Determine whether the collected evidence is sufficient to answer the question.
+The current layer is deterministic. A research plan is sufficient only
+when every evidence requirement is supported by associated collected
+text. Retrieval scores are ignored, so unrelated high-similarity hits
+do not count. Missing evidence is insufficient. The layer does not
+generate an answer.
 
-If evidence is insufficient:
+### Additional Research
+
+If sufficiency is insufficient and lists missing requirements, the
+system retrieves again using those requirement strings as queries,
+merges the new evidence, and reassesses sufficiency. The loop is capped
+at two rounds. It does not invent queries or generate an answer.
+
+If still insufficient:
 
 ```text
 Research
@@ -946,7 +1048,33 @@ Insufficient
 Additional Research
    ↓
 Evaluate Again
+   ↓
+Stop if still missing
 ```
+
+### Synthesis
+
+The current layer calls Groq through the existing HTTPX client and
+writes a grounded answer from the supplied `EvidenceCollection` only.
+It does not retrieve. Each statement must cite collected `chunk_id`
+values. Those identifiers and source URLs are kept for citation
+validation. Empty evidence, invalid JSON, unknown IDs, and failed LLM
+calls raise `SynthesisError`.
+
+The additional-research loop does not call synthesis. `run_research`
+calls synthesis only when sufficiency is true.
+
+### Citation Validation
+
+Each synthesized statement must cite collected evidence identifiers.
+Cited passage text must support the statement. Source URLs on the
+answer must match those passages. Invalid citations are not published.
+
+### End-to-End Orchestration
+
+`run_research` connects planner → additional research → sufficiency
+gate → synthesis → citation validation. Insufficient evidence does not
+produce an answer.
 
 ### Conflict & Temporal Evidence
 
@@ -1004,7 +1132,7 @@ The project is designed around engineering problems encountered in real research
 
 # Current System Status
 
-The project currently provides a complete and reproducible **document ingestion → chunking → embedding → FAISS retrieval → evidence-aware evaluation** pipeline.
+The project currently provides a complete and reproducible **document ingestion → chunking → embedding → FAISS retrieval → evidence-aware evaluation** pipeline, plus deterministic **Retrieval Strategy**, **MCP v1** (in-process tools and an official stdio MCP server), **Evidence Collection**, **Evidence Sufficiency**, a bounded **Additional Research** loop, **Synthesis**, **Citation Validation**, and **end-to-end orchestration** (`run_research`).
 
 The controlled 27-way experiment has established a measurable retrieval baseline across nine chunking strategies and three embedding models.
 
@@ -1019,7 +1147,7 @@ BAAI/bge-base-en-v1.5
 77.22% MRR
 ```
 
-This retrieval benchmark forms the foundation for the next stage of the project: **Retrieval Strategy → Evidence Collection → Evidence Sufficiency**, followed by the broader agentic research architecture.
+This retrieval benchmark forms the foundation for the next stage of the project: **answer-level evaluation** of published answers.
 
 ---
 

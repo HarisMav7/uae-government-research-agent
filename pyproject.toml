@@ -13,7 +13,11 @@ dependencies = [
     "sentence-transformers>=3.0",
     "faiss-cpu>=1.8",
     "numpy>=1.26",
+    "mcp>=1.28,<2",
 ]
+
+[project.scripts]
+uae-gov-mcp = "uae_government_research_agent.mcp.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
